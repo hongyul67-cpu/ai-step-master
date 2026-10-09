@@ -283,6 +283,10 @@ label.fl{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin:
       <p class="muted">아래 내용을 확인하고 제출 파일을 저장하세요.</p>
     </div>
     <div class="card" id="sumBox"></div>
+    <div class="card hidden" id="sheetSubCard">
+      <button class="btn btn-ok" onclick="sendToSheet()">📨 선생님 시트로 제출</button>
+      <p class="muted" style="margin:9px 0 0;font-size:12.5px">선생님이 준 링크로 열었을 때만 보입니다. 이름·반·번호를 넣고 [제출]을 누르면 끝입니다.</p>
+    </div>
     <div class="card">
       <button class="btn btn-ok" onclick="exportSubmission()">📤 제출 파일 저장 (.json)</button>
       <p class="muted" style="margin:9px 0 0;font-size:12.5px">선생님의 <b>과제 채점·피드백 도구</b>에서 바로 열립니다.</p>
@@ -572,7 +576,27 @@ function showDone(){
     cb.dataset.bound="1";
     cb.addEventListener("click",()=>copyText(submitText(),cb));
   }
+  syncSheetBtn();
   window.scrollTo({top:0,behavior:"smooth"});
+}
+/* 링크에 ?rc=(선생님 시트 주소)가 있을 때만 시트 제출 단추를 보인다 (collector.js 가 늦게 와도 다시 부른다) */
+function syncSheetBtn(){
+  const sc=document.getElementById("sheetSubCard");
+  if(sc) sc.classList.toggle("hidden", !(window.ResultCollector && ResultCollector.hasEndpoint()));
+}
+/* 선생님 시트로 제출 — 공용 collector.js 로 보낸다. 쓴 내용 전체는 '제출 내용' 칸에 들어간다.
+   정답이 있는 과제가 아니므로 정답수·총문항은 보내지 않는다(세특 초안에 '문항 해결'로 잘못 적히지 않게). */
+function sendToSheet(){
+  if(!window.ResultCollector){ toast("제출 기능을 불러오지 못했습니다 — 인터넷 연결을 확인하세요."); return; }
+  if(!ResultCollector.hasEndpoint()){ toast("제출 주소가 없는 링크입니다. 선생님이 준 링크로 다시 여세요."); return; }
+  let done=0; STEPS.forEach((s,i)=>{ if(stepDone(i)) done++; });
+  const code=(MOD.code&&!(MOD.hideCode||MOD.code==="0"))?MOD.code+" ":"";
+  ResultCollector.open({
+    mode:"AI 활용 · "+code+MOD.title+" — "+(S.mode==="short"?"짧은 코스 ":"")+done+"/"+TOTAL+" 스텝",
+    score:Math.round(done/TOTAL*100),
+    wrong:submitText(),
+    labels:{score:"완료율(%)", wrong:"제출 내용"}
+  });
 }
 
 /* ===================== 렌더 ===================== */
@@ -905,6 +929,7 @@ function renderLib(){
 })();
 <\/script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"><\/script>
+<script src="https://hongyul67-cpu.github.io/links/collector.js" data-tool="단계별 AI 수업" onload="syncSheetBtn()"><\/script>
 </body>
 </html>
 </script>
