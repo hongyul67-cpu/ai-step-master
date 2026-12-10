@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>건의문과 체험 보고서의 사실 확인하기 · 단계별 AI</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.handout{margin:.6rem 0;padding:.6rem .8rem;background:var(--pale);border-left:4px solid var(--blue)}.handout p{margin:.2rem 0 .5rem}@media screen{.drawing{overflow-x:auto}.drawing svg{min-width:560px}}@media screen and (min-width:640px){.model p.screen{display:none}}.tagrow{border-top:1px solid #c8d3d6;padding:.5rem 0}.tagrow p{margin:.3rem 0}.tagrow [aria-pressed=true]{background:var(--blue);color:white}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.6pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:150mm}.model svg.tool{width:132mm}.model table{font-size:8.3pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:6.8mm}.task-row{margin:.5mm 0;line-height:1.25}.model{font-size:8pt}.model table{font-size:7.9pt}.model p{margin:.7mm 0}.task-row b,.task-row p{display:inline}.task-row p:before{content:"　"}}</style></head>
+<body><main><header><a href="index.html">단계별 AI 수업 홈</a><p>단계별 AI · 집중 수업 4~6차시 · 학기 편성 7~12주</p><h1>건의문과 체험 보고서의 사실 확인하기</h1><p>가상 자재실의 건의문과 공장 체험 보고서를 다룹니다. AI가 그럴듯하게 쓴 문장을 조사표와 메모에 맞추어 보고, 근거가 없는 말은 고치거나 질문으로 남기세요.</p><p class="screen">자료와 AI 글은 수업용으로 만든 가상 자료입니다. 직접 AI를 쓸 때도 사람 이름이나 회사의 비공개 정보는 넣지 말고, AI가 쓴 숫자는 원래 기록에서 다시 찾으세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#tags">출처 나누기</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>7주 · 4차시</small><h3>있었던 일과 바라는 일</h3><p><b>사실</b>은 날짜, 개수, 무게처럼 확인할 수 있는 것입니다. <b>의견</b>은 불편하다, 좋겠다, ~할 것이다처럼 느낌이나 바람, 예상입니다. 두 칸에 나누어 적으면 무엇을 더 조사해야 할지 보입니다.</p><p>시범: 「복도 등이 2개 꺼졌다」는 사실, 「너무 어둡다」는 의견</p><p><b>의견은 건의문에 쓰면 안 될까요?</b></p></article>
+<article class="slide" hidden><small>8주 · 4차시</small><h3>숫자마다 근거 행을 붙인다</h3><p>건의문의 숫자 옆에 <b>조사표의 행 번호</b>를 적습니다. 같은 값이 없으면 틀렸거나 근거가 없는 문장입니다. 고칠 때는 조사한 <b>기간</b>도 함께 씁니다.</p><p>시범: 「한 달에 10번 멈췄다」 → 표 2행은 「2주 동안 3번」 → 표에 맞추어 고침</p><p><b>AI가 쓴 숫자가 표와 비슷하면 그대로 두어도 될까요?</b></p></article>
+<article class="slide" hidden><small>9주 · 5차시</small><h3>대상·행동·예상 효과</h3><p>건의문에는 <b>무엇을(대상), 어떻게 해 달라(행동), 무엇이 나아질지(예상 효과)</b>가 있어야 합니다. 아직 해 보지 않은 효과는 「없어진다」 대신 「줄어들 것으로 기대한다」로 쓰고 <b>확인할 방법</b>을 붙입니다.</p><p>시범: 「고장이 사라집니다」 → 「고장이 줄 것으로 기대하며 한 달 동안 횟수를 세겠습니다」</p><p><b>확인할 방법이 있으면 받는 사람의 마음이 어떻게 달라질까요?</b></p></article>
+<article class="slide" hidden><small>10주 · 5차시</small><h3>시간순으로 놓고 출처를 붙인다</h3><p>메모를 <b>시각 순서</b>로 놓고 문장마다 <b>본 것, 잰 것, 들은 것</b>을 표시합니다. 한 메모에 본 것과 들은 것이 함께 있으면 둘로 나눕니다.</p><p>시범: 「기계가 돌고 있었다(봄). 한 시간에 50개를 만든다고 했다(들음).」</p><p><b>들은 설명은 왜 「~라고 들었다」로 써야 할까요?</b></p></article>
+<article class="slide" hidden><small>11주 · 6차시</small><h3>보고서를 줄마다 맞추어 본다</h3><p>보고서의 한 줄과 메모의 한 줄을 이어 <b>맞음, 다름, 기록 없음</b>을 적습니다. 기록에 없는 성능은 지우기 전에 <b>누구에게 무엇을 물을지</b> 질문으로 바꿉니다.</p><p>시범: 「소음이 60 dB이다」 → 기록 없음 → 「작업장의 소음을 잰 값이 있나요?」</p><p><b>「모든, 전혀, 언제나」가 나오면 왜 한 번 더 볼까요?</b></p></article>
+<article class="slide" hidden><small>12주 · 6차시</small><h3>바꾼 문장과 출처를 한 쌍으로</h3><p>완성본에는 근거가 있는 문장만 남깁니다. 고친 문장마다 <b>처음 문장 → 바꾼 문장 → 출처</b>를 적어 두면 다른 사람도 확인할 수 있습니다.</p><p>시범: 「매우 빨랐다」 → 「10초에 한 번 움직였다」 / 출처: 10:20 직접 잼</p><p><b>AI가 쓴 부분과 내가 고친 부분을 밝히면 무엇이 좋을까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="tags"><h2>본 것·들은 것·생각 나누기</h2><p>다른 학생의 체험 메모입니다. 어디에서 온 말인지 나누세요.</p><div class="tagrow" data-a="0" data-w="눈으로 보고 센 것입니다."><p>「컨베이어 위에 빨간 멈춤 단추가 세 개 있었다.」</p><div class="controls"><button type="button" aria-pressed="false">직접 본 것</button><button type="button" aria-pressed="false">들은 설명</button><button type="button" aria-pressed="false">내 생각</button></div><p class="tagnote" role="status"></p></div><div class="tagrow" data-a="1" data-w="누가 말했는지 함께 적어야 합니다."><p>「안내하는 분이 이 기계는 2019년에 들여왔다고 했다.」</p><div class="controls"><button type="button" aria-pressed="false">직접 본 것</button><button type="button" aria-pressed="false">들은 설명</button><button type="button" aria-pressed="false">내 생각</button></div><p class="tagnote" role="status"></p></div><div class="tagrow" data-a="2" data-w="느낌이나 생각은 사실과 나누어 씁니다."><p>「나중에 이런 곳에서 일하면 재미있을 것 같다.」</p><div class="controls"><button type="button" aria-pressed="false">직접 본 것</button><button type="button" aria-pressed="false">들은 설명</button><button type="button" aria-pressed="false">내 생각</button></div><p class="tagnote" role="status"></p></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="개수를 세어 확인할 수 있습니다."><small>7주 · 사실</small><p><b>사실을 쓴 문장은?</b></p><button type="button">창고가 지저분해서 싫다</button><button type="button">창고 바닥에 빈 상자가 9개 있다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="기간과 횟수를 표와 같게 씁니다."><small>8주 · 근거</small><p><b>조사표에는 「5일 동안 3번 멈춤」이라고 있다. 바른 문장은?</b></p><button type="button">5일 동안 3번 멈췄다</button><button type="button">날마다 3번 멈췄다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="예상임을 밝히고 확인할 방법을 썼습니다."><small>9주 · 효과</small><p><b>아직 해 보지 않은 효과를 알맞게 쓴 것은?</b></p><button type="button">기다리는 시간이 없어진다</button><button type="button">기다리는 시간이 줄 것으로 기대하며 1주 동안 재 보겠다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="세어 보지 않았으므로 들은 설명입니다."><small>10주 · 출처</small><p><b>안내하는 분이 말해 준 생산량은?</b></p><button type="button">직접 본 것</button><button type="button">들은 설명</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="근거가 없으면 사실로 쓸 수 없습니다."><small>11주 · 기록 없음</small><p><b>메모에 없는 성능이 보고서에 있다. 알맞은 행동은?</b></p><button type="button">그럴듯하면 둔다</button><button type="button">확인할 질문으로 바꾼다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>건의문과 체험 보고서 사실 확인 학습지</h2><p class="paper">단계별 AI 4~6차시 · 7~12주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="tables"><div><p><b>㉮ 가상 자재실 개선 요청(7주)</b><br>① 3월 4일에 조립 담당이 6단 선반에서 상자를 꺼내다 떨어뜨렸다. ② 그 상자는 12 kg이었다. ③ 선반이 너무 높아서 불편하다. ④ 무거운 상자를 2단으로 옮기면 좋겠다. ⑤ 그러면 사고가 완전히 없어질 것이다.</p><table><caption>㉯ 자재실 조사표(8~9주) · 3월 2일~13일, 일한 날 10일</caption><thead><tr><th>행</th><th>조사한 것</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>6단에 둔 12 kg 상자</td><td>8개</td></tr><tr><td>2</td><td>6단에서 상자를 꺼낸 횟수</td><td>하루 평균 15번</td></tr><tr><td>3</td><td>꺼내다 떨어뜨린 횟수</td><td>10일 동안 2번</td></tr><tr><td>4</td><td>쓸 수 없는 발판</td><td>2개 가운데 1개</td></tr></tbody></table><p><b>모의 건의문</b> 「10일 동안 상자를 5번 떨어뜨렸고 발판은 2개 모두 고장 났습니다. 12 kg 상자 8개를 2단으로 옮겨 주세요. 그러면 떨어뜨리는 일이 없어지고 작업 시간이 절반으로 줄어듭니다.」</p></div><div><p><b>㉰ 가상 공장 체험 메모(10주, 순서가 뒤섞임)</b><br>11:20 도장실 앞에서 「말리는 데 40분 걸린다」는 설명을 들음<br>10:00 안전모를 쓰고 안전 교육을 들음<br>10:40 프레스가 양손 단추를 함께 눌러야 움직이는 것을 봄<br>11:50 검사실에서 축의 지름을 직접 재니 19.98 mm였음<br>11:05 로봇이 상자를 옮기는 것을 봄. 안내하는 분이 「하루 800상자를 옮긴다」고 말함</p><p><b>㉱ 모의 AI 보고서(11~12주)</b><br>1. 프레스는 양손 단추를 함께 눌러야 움직였다.<br>2. 로봇은 하루 1,000상자를 옮기고 오차는 0.1 mm이다.<br>3. 도장한 부품은 40분 동안 말린다고 들었다.<br>4. 검사실에서 잰 축의 지름은 19.98 mm였다.<br>5. 모든 설비가 자동이라 사람이 필요 없었다.</p></div></div></div>
+<div class="task-row"><b>7주 · 사실·의견 두 칸 기록</b><p>㉮의 다섯 문장을 사실과 의견으로 나누고, 불편한 점과 바라는 해결을 따로 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>8주 · 근거 표시 건의문</b><p>모의 건의문의 숫자마다 ㉯의 행을 붙이고, 다른 문장을 고치세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>9주 · 수정 전후 건의문</b><p>대상·행동·예상 효과를 나누고, 확인하지 못한 효과를 고쳐 건의문을 완성하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>10주 · 체험 출처 기록표</b><p>㉰를 시간순으로 놓고 본 것, 잰 것, 들은 것으로 나누세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>11주 · 보고서 검증 표시본</b><p>㉱의 다섯 문장을 ㉰와 대조해 맞음·다름·기록 없음을 쓰고 질문을 만드세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>12주 · 초안·수정·근거 파일</b><p>근거가 있는 문장으로 보고서를 완성하고, 바꾼 문장과 출처를 짝지으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 초안·수정·확인 근거가 있는 파일</h2><a href="#worksheet">학습지의 자료 다시 보기</a><form id="answer" data-tool="factreport" data-task="단계별 AI 4~6차시 · 건의문과 체험 보고서의 사실 확인하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>7주 · 사실·의견 두 칸 기록<textarea name="part1" placeholder="번호별 구분, 불편한 점, 바라는 해결을 쓰세요." maxlength="500" required></textarea></label>
+<label>8주 · 근거 표시 건의문<textarea name="part2" placeholder="틀린 숫자와 근거 행, 고친 문장을 쓰세요." maxlength="500" required></textarea></label>
+<label>9주 · 수정 전후 건의문<textarea name="part3" placeholder="대상, 행동, 효과의 처음 문장과 고친 문장을 쓰세요." maxlength="800" required></textarea></label>
+<label>10주 · 체험 출처 기록표<textarea name="part4" placeholder="시각 순서와 출처를 쓰세요." maxlength="600" required></textarea></label>
+<label>11주 · 보고서 검증 표시본<textarea name="part5" placeholder="번호별 판단과 확인 질문을 쓰세요." maxlength="700" required></textarea></label>
+<label>12주 · 초안·수정·근거 파일<textarea name="part6" placeholder="완성한 보고서와 처음 → 바꾼 문장 → 출처를 쓰세요." maxlength="1200" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 단계별 AI 수업 홈</a> <a href="A3_학교에건의하기.html">← A3 · 건의하기</a> <a href="A4_체험학습보고서쓰기.html">← A4 · 체험 보고서</a> <a href="minutes-mail.html">← 1~3차시 · 회의록과 메일</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.tagrow').forEach(row => row.querySelectorAll('button').forEach((button, i, all) => button.addEventListener('click', () => {
+  all.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  row.querySelector('.tagnote').textContent = i === Number(row.dataset.a) ? '맞습니다. ' + row.dataset.w : '다시 읽어 보세요. 누가 한 말인지, 확인할 수 있는지 살펴봅니다.';
+})));
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
