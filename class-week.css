@@ -14,3 +14,18 @@
   #worksheet .write { height:10.5mm; }
   .week-actions, .week-map, .week-lead { display:none!important; }
 }
+
+@media screen {
+  .week-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 .5rem; }
+  .week-actions a, .week-lead a, .week-map a { color:#045968; font-weight:700; }
+  .week-actions a { padding:.6rem .8rem; border-radius:.5rem; border:1px solid #95bdc2; background:#f3fbfb; min-height:44px; overflow-wrap:anywhere; }
+  .week-map, .week-lead, .this-week { padding:.8rem; background:#f2faf9; border-radius:.6rem; color:#183c41; }
+  .week-map { margin:1.3rem 0 .3rem; font-size:.95rem; }
+  .week-lead { margin-top:1rem; }
+  .week-lead summary { font-weight:bold; cursor:pointer; }
+  .week-lead table { width:100%; border-collapse:collapse; margin-top:.7rem; }
+  .week-lead td, .week-lead th { padding:.5rem; border:1px solid #8db4ba; overflow-wrap:anywhere; }
+  .week-lead th { width:33%; background:#e4f3f2; }
+  .quick.this-week { padding:.8rem; border-top:3px solid #167a82; }
+  #slides, #practice, #worksheet, #assignment { scroll-margin-top:88px; }
+}
