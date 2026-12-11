@@ -1,0 +1,16 @@
+@media print {
+  #worksheet .model { font-size:11.5pt; line-height:1.6; padding:3mm; margin-top:3mm; }
+  #worksheet .model .tables { display:block; }
+  #worksheet .model table { font-size:10.5pt; }
+  #worksheet .model td, #worksheet .model th { padding:1.2mm 2mm; }
+  #worksheet .model p { margin:2mm 0; }
+  #worksheet .answer-head { break-before:page; margin:0 0 5mm; font-size:13pt; }
+  #worksheet .source-check { margin:4mm 0; font-size:11pt; }
+  .source-check table { width:100%; table-layout:fixed; border-collapse:collapse; margin-top:2mm; }
+  .source-check th:first-child { width:28mm; }
+  .source-check td, .source-check th { border:.3mm solid #647578; height:11mm; text-align:center; }
+  #worksheet .task-row { margin:3mm 0; }
+  #worksheet .task-row p, #worksheet .task-row b { font-size:11pt; line-height:1.4; }
+  #worksheet .write { height:10.5mm; }
+  .week-actions, .week-map, .week-lead { display:none!important; }
+}
