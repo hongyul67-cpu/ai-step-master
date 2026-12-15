@@ -26,7 +26,7 @@
     const demo = document.createElement('details');
     demo.className = 'week-lead';
     const summary = document.createElement('summary');
-    summary.textContent = '시범과 따라 쓰기 · ' + row.reference;
+    summary.textContent = '응용 시범과 따라 쓰기 · ' + row.reference;
     const table = document.createElement('table');
     const pair = table.insertRow();
     const title = document.createElement('th');
@@ -42,7 +42,14 @@
   }
   for (const [i, w] of weeks.entries()) {
     const row = materials[w];
-    articles[i].append(example(row, w));
+    const review = articles[i].querySelector('.ai-review');
+    if(review) {
+      if(new URLSearchParams(location.search).has('module-pane')) review.querySelector('details').open=true;
+      const extras = document.createElement('nav');
+      extras.setAttribute('aria-label','응용 시범');
+      extras.append(example(row, w));
+      articles[i].append(extras);
+    } else articles[i].append(example(row, w));
     const target = document.createElement('p');
     target.className = 'week-map';
     link(target, 'handout/w' + w.padStart(2, '0') + '.html', w + '주 유인물');
@@ -58,10 +65,14 @@
     const sheet = 'handout/w' + w.padStart(2, '0') + '.html';
     const plus = 'handout/m' + row.module + '-plus.html';
     links.replaceChildren();
-    link(links, sheet, w + '주 유인물');
+    link(links, sheet, '응용 · ' + w + '주 유인물');
     link(links, '#practice', w + '주 연습');
     link(links, plus, '기초·심화 보충지');
-    link(links, row.file, '배우기 · ' + row.lesson);
+    link(links, row.file, '응용 · ' + row.lesson);
+    if(selected===weeks.length-1){
+      const exam=link(links,'handout/class-w'+weeks[0].padStart(2,'0')+'.html?assessment=1','단원 끝 · 형성평가 묶음');
+      exam.target='_blank';exam.rel='noopener';
+    }
     resources.replaceChildren();
     link(resources, sheet, w + '주 유인물');
     link(resources, '#assignment', '파일 과제');
