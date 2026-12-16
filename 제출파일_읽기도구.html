@@ -205,26 +205,27 @@ function markDuplicates(){
 
 /* ── 판정 ───────────────────────────────────────────────── */
 function isEmpty(t){ return !String(t||"").trim(); }
-/* 나눠 준 '틀'을 그대로 두고 아무것도 안 쓴 것인지 가린다.
-   제출 파일에 틀 원문(form)이 들어 있으면 그것과 대조하고,
-   없는 옛 파일이면 '숫자·기호뿐인가'로 어림한다. */
-function norm(t){ return String(t||"").replace(/\s+/g," ").trim(); }
+/* 학생 화면과 같이 원래 제공한 틀과 비교한다. 짧은 답과 숫자만 있는 답도 사람이 읽을 수 있게 남긴다. */
 function looksLikeForm(t, form){
-  var a=norm(t);
-  if(!a) return false;
-  if(form){
-    if(a===norm(form)) return true;                       /* 틀 그대로 */
-    /* 틀의 줄만 남기고 지운 뒤에도 남는 글자가 거의 없으면 안 쓴 것 */
-    var rest=a;
-    norm(form).split(" ").forEach(function(w){ if(w.length>1) rest=rest.split(w).join(" "); });
-    return rest.replace(/[0-9()\[\].,:|·…\-→○✕※\/\s]/g,"").length<4;
-  }
-  return a.replace(/[0-9()\[\].,:|·…\-→○✕※\/]/g,"").trim().length<6;
+  const compact=s=>String(s||"").replace(/[\s.…·,:|()\[\]\-→_]+/g,"");
+  const a=compact(t);
+  if(!a || /^[ㄱㅋ!?]+$/.test(a)) return true;
+  return !!form && a===compact(form);
 }
-function filled(r){ return r.tasks.filter(function(t){ return !isEmpty(t.text) && !looksLikeForm(t.text,t.form); }).length; }
+// 확인 목록은 학생이 직접 쓴 답과 구분한다. 재료가 없는 수업의 빈 카드도 빼고 센다.
+function writtenTasks(r){
+  return r.tasks.filter(t=>t.id!=="qchk" && !(t.id==="q0" && isEmpty(t.text)));
+}
+function completeEntry(t){
+  if(isEmpty(t.text) || looksLikeForm(t.text,t.form)) return false;
+  if(t.id==="q0" && String(t.text).split("\n").some(row=>/:\s*—\s*$/.test(row))) return false;
+  return true;
+}
+function filled(r){ return writtenTasks(r).filter(completeEntry).length; }
 function stateOf(r){
   if(r.kind==="작업중") return {cls:"work", txt:"작업 중"};
-  var f=filled(r), n=r.tasks.length;
+  var f=filled(r), n=writtenTasks(r).length;
+  if(!n) return {cls:"part",txt:"기록 없음"};
   if(f>=n) return {cls:"ok", txt:"모두 작성 "+f+"/"+n};
   if(f===0) return {cls:"part", txt:"비어 있음 0/"+n};
   return {cls:"part", txt:f+"/"+n};
@@ -300,7 +301,8 @@ function showAnswer(){
   r.tasks.forEach(function(t){
     var cls="", txt=t.text;
     if(isEmpty(txt)){ cls=" empty"; txt="(비어 있음 — 작성하지 않았습니다)"; }
-    else if(looksLikeForm(txt,t.form)){ cls=" form"; txt=t.text+"\n\n▲ 나눠 준 틀 그대로입니다 — 내용을 쓰지 않았습니다."; }
+    else if(t.id==="q0" && !completeEntry(t)){cls=" form"; txt=t.text+"\n\n▲ 재료 카드에 비어 있는 값이 있습니다."; }
+    else if(looksLikeForm(txt,t.form)){ cls=" form"; txt=t.text+"\n\n▲ 입력 틀과 같거나 기호만 있습니다. 실제 작성 내용을 확인하세요."; }
     h+='<div class="task"><div class="t">'+esc(t.title)+'</div>'
       +(t.guide?'<div class="g">'+esc(t.guide)+'</div>':'')
       +'<pre class="'+cls.trim()+'">'+esc(txt)+'</pre></div>';
@@ -322,7 +324,7 @@ function toCSV(){
   vis.forEach(function(r){
     var m={}; r.tasks.forEach(function(t){ m[t.title]=t.text||""; });
     var s=stateOf(r);
-    lines.push([r.mod,r.cls,r.num,r.name,s.txt,filled(r),r.tasks.length,r.file]
+    lines.push([r.mod,r.cls,r.num,r.name,s.txt,filled(r),writtenTasks(r).length,r.file]
       .concat(cols.map(function(c){ return m[c]===undefined?"":m[c]; })));
   });
   var csv=lines.map(function(row){
